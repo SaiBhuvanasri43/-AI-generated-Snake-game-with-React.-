@@ -89,58 +89,64 @@ export const MusicPlayer: React.FC = () => {
         </motion.div>
         
         <div className="flex-1 overflow-hidden">
-          <h3 className="font-pixel text-[10px] text-neon-cyan mb-1 truncate glitch-text">
+          <h3 
+            className="font-pixel text-[10px] text-neon-cyan mb-1 truncate glitch-text"
+            data-text={currentTrack.title}
+          >
             {currentTrack.title}
           </h3>
-          <p className="font-terminal text-neon-magenta text-sm opacity-80">
-            {currentTrack.artist}
+          <p className="font-terminal text-neon-magenta text-sm opacity-80 tracking-tighter">
+            SRC: {currentTrack.artist} // ID: {currentTrack.id.toString().padStart(4, '0')}
           </p>
         </div>
       </div>
 
       {/* Progress Bar */}
-      <div className="relative h-1 bg-white/10 mb-6 overflow-hidden">
+      <div className="relative h-2 bg-white/5 mb-6 overflow-hidden glitch-border border-none">
         <motion.div 
           className="absolute top-0 left-0 h-full bg-neon-cyan"
-          style={{ width: `${progress}%`, boxShadow: '0 0 10px var(--color-neon-cyan)' }}
+          style={{ width: `${progress}%`, boxShadow: '0 0 15px var(--color-neon-cyan)' }}
         />
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <span className="text-[8px] font-pixel text-white/20">DATA_TRANSFER_IN_PROGRESS</span>
+        </div>
       </div>
 
       {/* Controls */}
       <div className="flex items-center justify-between">
-        <button onClick={prevTrack} className="text-neon-cyan hover:text-white transition-colors">
+        <button onClick={prevTrack} className="text-neon-cyan hover:text-white transition-colors hover:scale-110">
           <SkipBack size={24} />
         </button>
         
         <button 
           onClick={togglePlay}
-          className="w-12 h-12 rounded-full glitch-border flex items-center justify-center bg-transparent text-neon-cyan hover:bg-neon-cyan hover:text-black transition-all"
+          className="w-14 h-14 rounded-none glitch-border flex items-center justify-center bg-black/40 text-neon-cyan hover:bg-neon-cyan hover:text-black transition-all group"
         >
-          {isPlaying ? <Pause size={24} /> : <Play size={24} className="ml-1" />}
+          {isPlaying ? <Pause size={28} /> : <Play size={28} className="ml-1 group-hover:animate-pulse" />}
         </button>
 
-        <button onClick={nextTrack} className="text-neon-cyan hover:text-white transition-colors">
+        <button onClick={nextTrack} className="text-neon-cyan hover:text-white transition-colors hover:scale-110">
           <SkipForward size={24} />
         </button>
 
         <div className="flex items-center gap-2 text-neon-magenta opacity-50">
           <Volume2 size={16} />
-          <div className="w-12 h-1 bg-white/10">
-             <div className="w-2/3 h-full bg-neon-magenta" />
+          <div className="w-12 h-1 bg-white/10 relative">
+             <div className="w-2/3 h-full bg-neon-magenta shadow-[0_0_5px_var(--color-neon-magenta)]" />
           </div>
         </div>
       </div>
 
       {/* Visualizer Mock */}
-      <div className="mt-6 flex items-end justify-between h-8 gap-[2px]">
-        {[...Array(20)].map((_, i) => (
+      <div className="mt-6 flex items-end justify-between h-12 gap-[1px] opacity-40">
+        {[...Array(30)].map((_, i) => (
           <motion.div
             key={i}
             animate={isPlaying ? {
-              height: [8, Math.random() * 32 + 4, 8]
-            } : { height: 4 }}
-            transition={{ repeat: Infinity, duration: 0.5, delay: i * 0.05 }}
-            className="flex-1 bg-neon-cyan opacity-40"
+              height: [4, Math.random() * 48 + 4, 4]
+            } : { height: 2 }}
+            transition={{ repeat: Infinity, duration: 0.3, delay: i * 0.03 }}
+            className="flex-1 bg-neon-magenta"
           />
         ))}
       </div>

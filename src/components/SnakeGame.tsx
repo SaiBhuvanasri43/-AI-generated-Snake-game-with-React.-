@@ -104,9 +104,16 @@ export const SnakeGame: React.FC = () => {
 
   return (
     <div className="flex flex-col items-center justify-center p-4">
-      <div className="mb-4 flex justify-between w-full max-w-[400px] font-pixel text-[10px]">
-        <div className="text-neon-magenta glitch-text">SCORE: {score.toString().padStart(6, '0')}</div>
-        <div className="text-neon-cyan">{isPaused ? 'PAUSED' : 'ACTIVE'}</div>
+      <div className="mb-4 flex justify-between items-end w-full max-w-[400px]">
+        <div 
+          className="text-neon-magenta font-pixel text-2xl glitch-text"
+          data-text={`SCORE: ${score.toString().padStart(6, '0')}`}
+        >
+          SCORE: {score.toString().padStart(6, '0')}
+        </div>
+        <div className="text-neon-cyan font-terminal text-lg tracking-widest border-b border-dashed border-neon-cyan/50">
+          {isPaused ? 'SYSTEM_HALTED' : 'CORE_ACTIVE'}
+        </div>
       </div>
 
       <div 
@@ -119,6 +126,10 @@ export const SnakeGame: React.FC = () => {
           gridTemplateRows: `repeat(${GRID_SIZE}, 1fr)`
         }}
       >
+        {/* Screen Tear Effect */}
+        <div className="screen-tear" />
+        <div className="screen-tear" style={{ animationDelay: '1.5s' }} />
+
         {/* Grid Background */}
         <div className="absolute inset-0 opacity-10 pointer-events-none" 
              style={{ 
